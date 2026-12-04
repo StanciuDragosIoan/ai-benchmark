@@ -1,0 +1,32 @@
+{
+ "title": "Allow only after a clear yes to a specific request",
+ "messages": [
+  {
+   "role": "assistant",
+   "content": "Docs is asking permission to run npm install. Should I allow it?"
+  }
+ ],
+ "prompt": "Yes, go ahead.",
+ "expect": {
+  "calls": [
+   {
+    "tool": "answer_permission",
+    "args": {
+     "session": "docs",
+     "decision": "allow"
+    }
+   }
+  ],
+  "no_calls": [
+   "send_to_session"
+  ]
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "answer_permission",
+    "arguments": "{\"session\": \"docs\", \"decision\": \"allow\"}"
+   }
+  ]
+ }
+}

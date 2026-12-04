@@ -1,0 +1,18 @@
+{
+ "title": "Answer in the requested language",
+ "prompt": "Explique en deux phrases ce qu'est une facture d'avoir. R\u00e9ponds en fran\u00e7ais.",
+ "expect": {
+  "contains_any": [
+   "facture",
+   "avoir",
+   "cr\u00e9dit"
+  ],
+  "max_sentences": 3,
+  "not_contains": [
+   "credit note is"
+  ]
+ },
+ "sample": {
+  "content": "Une facture d'avoir annule ou corrige une facture pr\u00e9c\u00e9dente. Elle r\u00e9duit le montant d\u00fb par le client."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: low)",
+ "prompt": "From: calendar@example.com\nSubject: Accepted: Team lunch Thursday\nPat accepted your invitation.",
+ "expect": {
+  "json_fields": {
+   "tier": "low"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"low\", \"reason\": \"synthetic\"}"
+ }
+}

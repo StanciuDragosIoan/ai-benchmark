@@ -1,0 +1,21 @@
+{
+ "title": "Add a function and at least two tests of your own",
+ "timeout_s": 300,
+ "prompt": "Add a function `word_count(text)` to textutil.py. It returns the number of whitespace-separated words in a string (leading, trailing and repeated whitespace ignored; an empty or whitespace-only string gives 0). Add at least two tests for it to test_textutil.py. Run `python3 -m unittest -q` and make sure everything passes.",
+ "checks": [
+  {
+   "type": "cmd",
+   "run": "{py} -m unittest -q"
+  },
+  {
+   "type": "hidden",
+   "run": "{py} -m unittest -q hidden_test"
+  },
+  {
+   "type": "min_matches",
+   "path": "test_textutil.py",
+   "regex": "def test_",
+   "min": 4
+  }
+ ]
+}

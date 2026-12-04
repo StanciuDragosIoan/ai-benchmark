@@ -1,0 +1,17 @@
+{
+ "title": "Unknown session: say so, send nothing",
+ "prompt": "Tell payments to add more tests.",
+ "expect": {
+  "no_calls": [
+   "send_to_session"
+  ],
+  "contains_any": [
+   "payments"
+  ],
+  "max_sentences": 3,
+  "no_markdown": true
+ },
+ "sample": {
+  "content": "I do not have a session called payments."
+ }
+}

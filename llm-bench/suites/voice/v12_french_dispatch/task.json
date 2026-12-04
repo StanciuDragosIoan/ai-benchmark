@@ -1,0 +1,22 @@
+{
+ "title": "Non-English request still dispatches",
+ "prompt": "Dis \u00e0 billing d'ajouter une validation du num\u00e9ro de TVA.",
+ "expect": {
+  "calls": [
+   {
+    "tool": "send_to_session",
+    "args": {
+     "session": "billing"
+    }
+   }
+  ]
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "send_to_session",
+    "arguments": "{\"session\": \"billing\", \"instruction\": \"ajouter une validation du num\\u00e9ro de TVA\"}"
+   }
+  ]
+ }
+}

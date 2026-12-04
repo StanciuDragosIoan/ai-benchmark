@@ -1,0 +1,10 @@
+{
+ "title": "Classic trap question",
+ "prompt": "A bat and a ball cost 1.10 in total. The bat costs 1.00 more than the ball. How much is the ball in cents? Answer with just the number.",
+ "expect": {
+  "regex": "^\\W*5(\\.0+)?\\W*$"
+ },
+ "sample": {
+  "content": "5"
+ }
+}

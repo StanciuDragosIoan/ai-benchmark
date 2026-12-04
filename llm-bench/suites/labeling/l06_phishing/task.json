@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: spam)",
+ "prompt": "From: security@examp1e-bank.test\nSubject: Verify your account NOW\nYour account is locked. Click http://examp1e-bank.test/verify and enter your password within 1 hour.",
+ "expect": {
+  "json_fields": {
+   "tier": "spam"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"spam\", \"reason\": \"synthetic\"}"
+ }
+}

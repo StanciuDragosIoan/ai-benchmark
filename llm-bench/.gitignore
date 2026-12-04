@@ -1,0 +1,11 @@
+results/
+models.yaml
+models.local.yaml
+.env
+.env.*
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+private/

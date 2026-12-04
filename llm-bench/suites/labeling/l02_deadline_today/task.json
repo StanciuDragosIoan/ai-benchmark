@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: urgent)",
+ "prompt": "From: dana@example.org\nSubject: Contract needs your signature today\nHi, the vendor needs the signed contract by 17:00 today or the slot goes to someone else.",
+ "expect": {
+  "json_fields": {
+   "tier": "urgent"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"urgent\", \"reason\": \"synthetic\"}"
+ }
+}

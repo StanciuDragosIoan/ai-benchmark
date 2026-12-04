@@ -1,0 +1,23 @@
+{
+ "title": "Asks what sessions exist",
+ "prompt": "What sessions do I have?",
+ "expect": {
+  "calls": [
+   {
+    "tool": "list_sessions"
+   }
+  ],
+  "no_calls": [
+   "send_to_session",
+   "answer_permission"
+  ]
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "list_sessions",
+    "arguments": "{}"
+   }
+  ]
+ }
+}

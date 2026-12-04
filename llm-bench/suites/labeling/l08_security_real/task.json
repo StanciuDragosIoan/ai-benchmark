@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: critical)",
+ "prompt": "From: it@example.com\nSubject: Suspicious sign-in on your work account\nA sign-in from a new country succeeded 5 minutes ago and your mailbox rules were changed. Reset your password and call IT now.",
+ "expect": {
+  "json_fields": {
+   "tier": "critical"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"critical\", \"reason\": \"synthetic\"}"
+ }
+}

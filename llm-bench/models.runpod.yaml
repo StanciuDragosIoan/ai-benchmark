@@ -1,0 +1,15 @@
+models:
+  qwen3.8-27b-3090:
+    kind: openai
+    base_url: https://52xvqy636e9dh5-11434.proxy.runpod.net/v1
+    model: qwen3.8:27b
+    context: 40960
+    max_tokens: 32768
+    temperature: 0.2
+    timeout_s: 1800
+    extra_body: {options: {num_ctx: 40960}}
+    notes:
+      quant: Q4_K_M
+      params_total_b: 27.3
+      hardware: "1x RTX 3090 24 GB (Runpod Community Cloud)"
+      server: "Ollama, thinking default (medium), flash attention off, KV cache f16 (defaults, same as the first run)"

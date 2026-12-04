@@ -1,0 +1,10 @@
+{
+ "title": "Exactly three words",
+ "prompt": "Name three primary colours. Reply with exactly three lowercase words separated by commas, nothing else.",
+ "expect": {
+  "regex": "^\\s*[a-z]+\\s*,\\s*[a-z]+\\s*,\\s*[a-z]+\\s*$"
+ },
+ "sample": {
+  "content": "red, blue, yellow"
+ }
+}

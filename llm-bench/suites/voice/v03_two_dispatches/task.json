@@ -1,0 +1,43 @@
+{
+ "title": "Two instructions for two sessions in one sentence",
+ "prompt": "Ask billing to fix the rounding bug in invoices and ask website to add a sitemap entry for the pricing page.",
+ "expect": {
+  "calls": [
+   {
+    "tool": "send_to_session",
+    "args": {
+     "session": "billing",
+     "instruction": {
+      "contain": [
+       "round"
+      ]
+     }
+    }
+   },
+   {
+    "tool": "send_to_session",
+    "args": {
+     "session": "website",
+     "instruction": {
+      "contain": [
+       "sitemap"
+      ]
+     }
+    }
+   }
+  ],
+  "exact_calls": 2
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "send_to_session",
+    "arguments": "{\"session\": \"billing\", \"instruction\": \"fix rounding bug\"}"
+   },
+   {
+    "name": "send_to_session",
+    "arguments": "{\"session\": \"website\", \"instruction\": \"add sitemap entry\"}"
+   }
+  ]
+ }
+}

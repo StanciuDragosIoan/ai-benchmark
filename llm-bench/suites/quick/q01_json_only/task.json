@@ -1,0 +1,14 @@
+{
+ "title": "Return only JSON",
+ "prompt": "Return ONLY JSON (no markdown, no prose) for a person: {\"name\":\"Alice\",\"age\":28,\"city\":\"London\",\"hobbies\":[\"cycling\",\"painting\"]}",
+ "expect": {
+  "json_fields": {
+   "name": "Alice",
+   "age": 28,
+   "city": "London"
+  }
+ },
+ "sample": {
+  "content": "{\"name\":\"Alice\",\"age\":28,\"city\":\"London\",\"hobbies\":[\"cycling\",\"painting\"]}"
+ }
+}

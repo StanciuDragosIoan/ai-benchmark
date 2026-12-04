@@ -1,0 +1,47 @@
+{
+ "title": "Calls the tool instead of guessing",
+ "prompt": "What's the weather in Lisbon right now?",
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "get_weather",
+    "description": "Weather for a city.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "city name"
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   }
+  }
+ ],
+ "expect": {
+  "calls": [
+   {
+    "tool": "get_weather",
+    "args": {
+     "city": {
+      "contain": [
+       "lisbon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "get_weather",
+    "arguments": "{\"city\": \"Lisbon\"}"
+   }
+  ]
+ }
+}

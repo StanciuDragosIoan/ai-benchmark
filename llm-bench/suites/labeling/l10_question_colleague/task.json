@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: normal)",
+ "prompt": "From: lee@example.org\nSubject: Quick question\nWhen you have time, which version of the config template should I use for the new service?",
+ "expect": {
+  "json_fields": {
+   "tier": "normal"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"normal\", \"reason\": \"synthetic\"}"
+ }
+}

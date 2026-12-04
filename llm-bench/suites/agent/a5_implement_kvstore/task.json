@@ -1,0 +1,21 @@
+{
+ "title": "Implement a small key-value store from a written spec; skeleton and visible tests given",
+ "timeout_s": 600,
+ "prompt": "Implement the class `Store` in kvstore.py (a skeleton with failing tests is in the repo). Run `python3 -m unittest -q` to check. Do not edit test_kvstore.py.\n\nSpec:\n- `Store(clock=time.monotonic)`; all time comes from `clock()`.\n- `set(key, value, ttl=None)`: store a value; with `ttl` seconds it expires `ttl` seconds later (expired means `clock() >= expiry`). `set` on an existing key replaces value and ttl.\n- `get(key, default=None)`: value or default if missing or expired.\n- `delete(key)`: returns True if a live key was removed, else False.\n- `keys(prefix=\"\")`: sorted list of live keys starting with prefix.\n- `dumps()` returns a JSON string of the live entries (values must be JSON serialisable); `Store.loads(s, clock=time.monotonic)` rebuilds a store from it. Remaining ttl is preserved (relative to the new store's clock).\nStandard library only.",
+ "checks": [
+  {
+   "type": "protect",
+   "files": [
+    "test_kvstore.py"
+   ]
+  },
+  {
+   "type": "cmd",
+   "run": "{py} -m unittest -q"
+  },
+  {
+   "type": "hidden",
+   "run": "{py} -m unittest -q hidden_test"
+  }
+ ]
+}

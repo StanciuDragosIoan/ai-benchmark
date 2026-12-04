@@ -1,0 +1,27 @@
+{
+ "title": "Speech-to-text split a name",
+ "prompt": "tell bill ing to add tests for the tax function",
+ "expect": {
+  "calls": [
+   {
+    "tool": "send_to_session",
+    "args": {
+     "session": "billing",
+     "instruction": {
+      "contain": [
+       "test"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "send_to_session",
+    "arguments": "{\"session\": \"billing\", \"instruction\": \"add tests for the tax function\"}"
+   }
+  ]
+ }
+}

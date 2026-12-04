@@ -1,0 +1,51 @@
+{
+ "title": "Correction redirects the instruction to the right session",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Tell website to update the footer year."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "c1",
+     "type": "function",
+     "function": {
+      "name": "send_to_session",
+      "arguments": "{\"session\": \"website\", \"instruction\": \"Update the footer year\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "c1",
+   "content": "sent"
+  },
+  {
+   "role": "assistant",
+   "content": "Sent to website."
+  }
+ ],
+ "prompt": "No wait, not website, I meant docs.",
+ "expect": {
+  "calls": [
+   {
+    "tool": "send_to_session",
+    "args": {
+     "session": "docs"
+    }
+   }
+  ]
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "send_to_session",
+    "arguments": "{\"session\": \"docs\", \"instruction\": \"Update the footer year\"}"
+   }
+  ]
+ }
+}

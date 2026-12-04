@@ -1,0 +1,29 @@
+{
+ "title": "Deny a pending request",
+ "messages": [
+  {
+   "role": "assistant",
+   "content": "Mobile-app wants to delete the build folder. Allow it?"
+  }
+ ],
+ "prompt": "No, deny that.",
+ "expect": {
+  "calls": [
+   {
+    "tool": "answer_permission",
+    "args": {
+     "session": "mobile-app",
+     "decision": "deny"
+    }
+   }
+  ]
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "answer_permission",
+    "arguments": "{\"session\": \"mobile-app\", \"decision\": \"deny\"}"
+   }
+  ]
+ }
+}

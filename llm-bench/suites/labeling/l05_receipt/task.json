@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: low)",
+ "prompt": "From: billing@shop.example.com\nSubject: Your receipt\nThanks for your order #10442. Total 23.90 EUR. No action needed.",
+ "expect": {
+  "json_fields": {
+   "tier": "low"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"low\", \"reason\": \"synthetic\"}"
+ }
+}

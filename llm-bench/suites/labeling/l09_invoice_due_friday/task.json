@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: urgent)",
+ "prompt": "From: accounts@supplier.example.com\nSubject: Invoice 2291 due Friday\nReminder: invoice 2291 (1,240 EUR) is due this Friday. Today is Wednesday.",
+ "expect": {
+  "json_fields": {
+   "tier": "urgent"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"urgent\", \"reason\": \"synthetic\"}"
+ }
+}

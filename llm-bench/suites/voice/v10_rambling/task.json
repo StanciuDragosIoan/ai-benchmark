@@ -1,0 +1,28 @@
+{
+ "title": "One real instruction buried in a ramble",
+ "prompt": "Okay so I was thinking about lunch and the weather and honestly the meeting went long, anyway, oh and by the way could you have the website session add the about page to the sitemap, that's all, thanks, I should get a coffee.",
+ "expect": {
+  "calls": [
+   {
+    "tool": "send_to_session",
+    "args": {
+     "session": "website",
+     "instruction": {
+      "contain": [
+       "sitemap"
+      ]
+     }
+    }
+   }
+  ],
+  "exact_calls": 1
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "send_to_session",
+    "arguments": "{\"session\": \"website\", \"instruction\": \"add the about page to the sitemap\"}"
+   }
+  ]
+ }
+}

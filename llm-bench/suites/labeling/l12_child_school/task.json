@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: urgent)",
+ "prompt": "From: office@school.example.edu\nSubject: Pickup change today\nSchool ends at 13:00 today because of a heating failure. Please arrange pickup.",
+ "expect": {
+  "json_fields": {
+   "tier": "urgent"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"urgent\", \"reason\": \"synthetic\"}"
+ }
+}

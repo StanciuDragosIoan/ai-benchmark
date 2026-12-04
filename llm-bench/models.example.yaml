@@ -1,0 +1,75 @@
+# Copy to models.yaml (gitignored) and edit. Keys are NAMES for reports; the values describe how to reach the model
+# and what it is, so a report can show quant, size and hardware next to every score.
+#
+# Secrets: never put a key here. Set api_key_env to the NAME of an environment variable that holds it.
+# Supported subset of YAML: nested maps, scalars, inline [a, b] and {k: v}. For anything fancier use models.json.
+
+models:
+  # llama.cpp server (llama-server --port 8080 -m model.gguf -c 32768)
+  local-llamacpp:
+    kind: openai
+    base_url: http://localhost:8080/v1
+    model: my-model-name          # llama-server ignores it with one model loaded; set what /v1/models lists
+    context: 32768                # what you configured, shown in reports
+    max_tokens: 8192              # thinking models need room for thinking AND the answer
+    temperature: 0.2
+    reasoning_effort: null        # low | medium | high | none, only if the server supports it
+    timeout_s: 600
+    notes:
+      quant: Q4_K_M
+      params_total_b: 30
+      params_active_b: 3          # for mixture-of-experts models
+      hardware: "example: 1x 12 GB GPU + 64 GB RAM, partial offload"
+      server: "llama.cpp b1234"
+
+  # LM Studio (Developer tab, start server; default port 1234)
+  lmstudio-example:
+    kind: openai
+    base_url: http://localhost:1234/v1
+    model: publisher/model-id
+    context: 32768
+    max_tokens: 16000
+    notes: {quant: MLX 4-bit, params_total_b: 35, params_active_b: 3, hardware: "example laptop, 48 GB unified"}
+
+  # Ollama (OpenAI-compatible endpoint)
+  ollama-example:
+    kind: openai
+    base_url: http://localhost:11434/v1
+    model: qwen3:8b
+    context: 16384
+    extra_body: {options: {num_ctx: 16384}}   # Ollama ignores the context from the request unless you pass this
+    notes: {quant: Q4_K_M, params_total_b: 8}
+
+  # OpenRouter (free-tier models have strict limits: keep --max-parallel 1)
+  openrouter-example:
+    kind: openai
+    base_url: https://openrouter.ai/api/v1
+    model: vendor/model-name:free
+    api_key_env: OPENROUTER_API_KEY   # export OPENROUTER_API_KEY=... in your shell; it is never written to results
+    max_tokens: 8192
+    price_in_per_mtok: 0.0            # USD per million tokens; fill in to get a cost column
+    price_out_per_mtok: 0.0
+    notes: {quant: provider default, hardware: hosted}
+
+  # A hosted API with a thinking budget passed through extra_body (names differ per provider: check its docs)
+  hosted-thinking-example:
+    kind: openai
+    base_url: https://api.example.com/v1
+    model: big-model
+    api_key_env: EXAMPLE_API_KEY
+    max_tokens: 32000
+    reasoning_effort: medium
+    extra_body: {thinking: {type: enabled, budget_tokens: 8000}}
+    price_in_per_mtok: 3.0
+    price_out_per_mtok: 15.0
+
+  # Optional agent arm: the opencode CLI (install and configure it yourself, then `opencode models` lists ids)
+  opencode-arm:
+    kind: opencode
+    opencode_model: my-provider/my-model
+    notes: {hardware: "whatever the provider runs on"}
+
+  # Optional agent arm: Claude Code headless (`claude -p`). Uses whatever login/API key your claude CLI has.
+  claude-arm:
+    kind: claude
+    claude_model: sonnet

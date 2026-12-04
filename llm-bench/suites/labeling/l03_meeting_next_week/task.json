@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: normal)",
+ "prompt": "From: sam@example.org\nSubject: Planning next sprint\nCould you send me your availability for a planning chat sometime next week?",
+ "expect": {
+  "json_fields": {
+   "tier": "normal"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"normal\", \"reason\": \"synthetic\"}"
+ }
+}

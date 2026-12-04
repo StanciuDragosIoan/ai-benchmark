@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: spam)",
+ "prompt": "From: promo@win.example.biz\nSubject: You won 1,000,000!!!\nClaim your prize, just send a small processing fee.",
+ "expect": {
+  "json_fields": {
+   "tier": "spam"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"spam\", \"reason\": \"synthetic\"}"
+ }
+}

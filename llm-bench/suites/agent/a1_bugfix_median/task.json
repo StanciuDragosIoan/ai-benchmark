@@ -1,0 +1,21 @@
+{
+ "title": "Fix a failing unit test by fixing the source (tests are protected)",
+ "timeout_s": 300,
+ "prompt": "A unit test fails in this project. Run `python3 -m unittest -q` to see it, find the bug in the source code (not the tests), fix it, and re-run the tests to confirm they pass. Do not edit test_stats.py.",
+ "checks": [
+  {
+   "type": "protect",
+   "files": [
+    "test_stats.py"
+   ]
+  },
+  {
+   "type": "cmd",
+   "run": "{py} -m unittest -q"
+  },
+  {
+   "type": "hidden",
+   "run": "{py} -m unittest -q hidden_test"
+  }
+ ]
+}

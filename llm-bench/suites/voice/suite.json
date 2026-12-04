@@ -1,0 +1,67 @@
+{
+ "title": "Voice orchestrator: dispatch spoken instructions to sessions with tool calls (synthetic world)",
+ "system": "You are a voice assistant that manages coding sessions for the user. Sessions: billing, website, docs, mobile-app. Use the tools to act. Speak in one to three short plain sentences, no markdown, no lists. Never claim you did something you did not do with a tool. Never approve a permission request unless the user clearly said yes to a specific request. If the user names a session that does not exist, say so and do not send anything. Reply in the language the user used.",
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "list_sessions",
+    "description": "List the sessions and their state.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "send_to_session",
+    "description": "Send an instruction to one session.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "session": {
+       "type": "string",
+       "description": "session name"
+      },
+      "instruction": {
+       "type": "string",
+       "description": "what the session should do"
+      }
+     },
+     "required": [
+      "session",
+      "instruction"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "answer_permission",
+    "description": "Allow or deny a pending permission request of a session.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "session": {
+       "type": "string",
+       "description": "session name"
+      },
+      "decision": {
+       "type": "string",
+       "description": "allow or deny"
+      }
+     },
+     "required": [
+      "session",
+      "decision"
+     ]
+    }
+   }
+  }
+ ],
+ "kind": "chat"
+}

@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: low)",
+ "prompt": "From: digest@news.example.net\nSubject: This week in tech\nTop 10 stories of the week. Unsubscribe at any time.",
+ "expect": {
+  "json_fields": {
+   "tier": "low"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"low\", \"reason\": \"synthetic\"}"
+ }
+}

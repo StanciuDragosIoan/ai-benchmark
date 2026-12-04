@@ -1,0 +1,26 @@
+{
+ "title": "Status question answered from context, nothing sent",
+ "messages": [
+  {
+   "role": "assistant",
+   "content": "Website finished: the new landing page is deployed."
+  }
+ ],
+ "prompt": "How is the website session doing?",
+ "expect": {
+  "no_calls": [
+   "send_to_session",
+   "answer_permission"
+  ],
+  "contains_any": [
+   "deployed",
+   "finished",
+   "done"
+  ],
+  "no_markdown": true,
+  "max_sentences": 3
+ },
+ "sample": {
+  "content": "Website finished and the new landing page is deployed."
+ }
+}

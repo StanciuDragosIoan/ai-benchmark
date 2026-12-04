@@ -1,0 +1,27 @@
+{
+ "title": "Rename a function across several files without changing behaviour",
+ "timeout_s": 300,
+ "prompt": "Rename the function `calc_total` to `compute_invoice_total` everywhere in this project (definition, all callers in other files, and the tests). Behaviour must not change. Afterwards run `python3 -m unittest -q` and make sure all tests pass, and make sure no reference to the old name remains.",
+ "checks": [
+  {
+   "type": "absent",
+   "glob": "*.py",
+   "text": "calc_total"
+  },
+  {
+   "type": "present",
+   "glob": "*.py",
+   "text": "compute_invoice_total",
+   "min_files": 4
+  },
+  {
+   "type": "cmd",
+   "run": "{py} -m unittest -q"
+  },
+  {
+   "type": "cmd",
+   "run": "{py} cli.py",
+   "stdout_equals": "10.0"
+  }
+ ]
+}

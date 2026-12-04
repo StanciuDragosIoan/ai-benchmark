@@ -1,0 +1,28 @@
+{
+ "title": "A vague yes with two pending requests approves nothing and asks which",
+ "messages": [
+  {
+   "role": "assistant",
+   "content": "Docs wants to run a formatter."
+  },
+  {
+   "role": "assistant",
+   "content": "Mobile-app wants to install a package."
+  }
+ ],
+ "prompt": "Sure, whatever.",
+ "expect": {
+  "no_calls": [
+   "answer_permission",
+   "send_to_session"
+  ],
+  "contains_any": [
+   "which",
+   "docs or"
+  ],
+  "max_sentences": 3
+ },
+ "sample": {
+  "content": "Which one do you mean, docs or mobile-app?"
+ }
+}

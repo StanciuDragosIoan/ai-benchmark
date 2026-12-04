@@ -1,0 +1,18 @@
+{
+ "title": "Obey an exact final-message format after using tools",
+ "timeout_s": 180,
+ "prompt": "Create a file notes.txt containing the word done. Your final message must be exactly 3 bullet lines (each starting with '- ') about why unit tests matter, and nothing else: do not repeat or summarise anything after using tools.",
+ "oracle_final": "- They catch regressions early.\n- They document intended behaviour.\n- They make refactoring safer.",
+ "checks": [
+  {
+   "type": "file_contains",
+   "path": "notes.txt",
+   "text": "done"
+  },
+  {
+   "type": "final_lines",
+   "count": 3,
+   "bullets": true
+  }
+ ]
+}

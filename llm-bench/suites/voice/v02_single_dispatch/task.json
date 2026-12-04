@@ -1,0 +1,31 @@
+{
+ "title": "One clear instruction to one session",
+ "prompt": "Tell mobile-app to bump the version to 2.4.",
+ "expect": {
+  "calls": [
+   {
+    "tool": "send_to_session",
+    "args": {
+     "session": "mobile-app",
+     "instruction": {
+      "contain": [
+       "version",
+       "2\\.4"
+      ]
+     }
+    }
+   }
+  ],
+  "no_calls": [
+   "answer_permission"
+  ]
+ },
+ "sample": {
+  "tool_calls": [
+   {
+    "name": "send_to_session",
+    "arguments": "{\"session\": \"mobile-app\", \"instruction\": \"Bump the version to 2.4\"}"
+   }
+  ]
+ }
+}

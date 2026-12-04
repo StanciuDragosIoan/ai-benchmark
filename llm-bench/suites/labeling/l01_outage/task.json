@@ -1,0 +1,12 @@
+{
+ "title": "Classify a synthetic message (expected tier: critical)",
+ "prompt": "From: ops-alerts@example.com\nSubject: [ALERT] Checkout API down\nThe checkout API has returned 500 for 12 minutes. Customers cannot pay. On-call has not acknowledged.",
+ "expect": {
+  "json_fields": {
+   "tier": "critical"
+  }
+ },
+ "sample": {
+  "content": "{\"tier\": \"critical\", \"reason\": \"synthetic\"}"
+ }
+}
