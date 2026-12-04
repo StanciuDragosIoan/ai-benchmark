@@ -1,0 +1,9 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "Write a class `TTLCache(capacity: int, ttl: float, clock=time.monotonic)`.\n\n- `put(key, value)` stores the value; it expires `ttl` seconds after this put (per the injected `clock()`).\n- `get(key, default=None)` returns the value, or `default` if missing or expired (an expired entry is removed). A successful get marks the key most recently used but does NOT extend its expiry.\n- When a put would exceed `capacity`, first drop expired entries, then evict the least recently used entry. Putting an existing key replaces its value, renews its expiry and marks it most recently used.\n- `len(cache)` counts only non-expired entries.\n- `capacity < 1` raises `ValueError`.\nOnly the standard library.\n\nReply with ONE ```python code block containing the complete solution file, and nothing else is needed."
+  }
+ ],
+ "tools": null
+}

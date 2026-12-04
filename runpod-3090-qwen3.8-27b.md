@@ -88,3 +88,49 @@ The 5 tasks were `is_palindrome`, `fizzbuzz`, `merge_intervals`, `word_freq` (to
 - RTX 3090 pod `vuodh9rdvnytdo`: about 14 minutes (14:30–14:44 UTC).
 - **Total spent: $0.09** (balance went from $15.00 to $14.91), including the 3-minute A100 pod.
 - Both pods are **terminated**. The API returns "pod not found" for both, and the account's pod list is empty.
+
+---
+
+# Run 2 (2026-12-04, pod `52xvqy636e9dh5`, RTX 3090, Community Cloud, $0.22/hr)
+
+## KV-cache test: ~90k-token prompt at num_ctx 131,072 (flash attention on)
+
+| KV cache | Prompt tokens | Prefill tok/s | Time to first token (s) | Generation tok/s* | Peak VRAM (GB) | Where the model ran | Retrieval answer |
+|---|---|---|---|---|---|---|---|
+| f16, no flash attention (run 1, for reference) | 93,329 | 455 | 205.1 | ~3 | 22.7 | 22% CPU / 78% GPU (19 GB) | correct ("servers") |
+| **q8_0** | 93,329 | **690.7** | **135.1** | **85.6** | 22.3 | **100% GPU** (17 GB) | correct ("servers") |
+| **q4_0** | 93,329 | **775.9** | **120.3** | **83.8** | 20.3 | **100% GPU** (17 GB) | correct ("servers") |
+
+\* Generation tok/s comes from a separate 256-token generation with the same ~90k prompt in context (`gen.py`). The 2-token answers in the main test are too short to time.
+
+**Result:** with flash attention plus a quantized KV cache, a ~90k prompt fits entirely on a 24 GB 3090. Compared with run 1, prefill is 1.5–1.7× faster, time to first token drops from 205 s to 120–135 s, and generation stays at about 85 tok/s instead of falling to about 3 tok/s. Both settings still answered the retrieval question correctly. q4_0 was slightly faster on prefill and used 2 GB less VRAM, with no loss on this one retrieval check. It wasn't tested on harder long-context tasks.
+
+## llm-bench `code` suite: stopped partway (7 of 24 runs)
+
+Settings: temperature 0.2, max_tokens 32,768, num_ctx 40,960, thinking at the default (medium), Ollama defaults (no flash attention, f16 KV cache), hidden tests (`test.py`). Requests went from the Mac to the pod through a local relay, because Cloudflare in front of Runpod's proxy rejects Python's default user agent (HTTP 403, error 1010).
+
+| Model | Passed | Median time per task | Median output tokens | Ran out of thinking room |
+|---|---|---|---|---|
+| qwen3.8:27b (RTX 3090) | **7 / 7** done (of 24 planned) | **19.3 s** | **2,053** | 0 |
+
+| Task | Attempt | Passed | Wall s | Output tokens | tok/s |
+|---|---|---|---|---|---|
+| 01_roman | 1 | y | 27.6 | 2,983 | 112.9 |
+| 02_iso_duration | 1 | y | 29.7 | 3,108 | 107.4 |
+| 03_log_summary | 1 | y | 7.6 | 782 | 119.7 |
+| 04_ttl_cache | 1 | y | 22.3 | 2,202 | 103.6 |
+| 05_bugfix_intervals | 1 | y | 8.0 | 776 | 110.4 |
+| 06_dep_order | 1 | y | 19.3 | 2,053 | 109.5 |
+| 07_async_limited | 1 | y | 11.2 | 1,051 | 100.4 |
+
+I stopped the run on request before attempt 1 of `08_wrap_text` and before attempts 2–3 of every task. Finished runs are kept in `llm-bench/results-3090/`, and `llmbench run` skips them, so a rerun with the same command picks up where this one stopped:
+
+```sh
+cd llm-bench
+python3 -I ./llmbench run --models models.relay.yaml --model qwen3.8-27b-3090 --suite code --repeats 3 --results results-3090
+python3 -I ./llmbench report --results results-3090
+```
+
+To resume, start a new pod and Ollama setup first, then point `base_url` in `models.relay.yaml` at it (directly, or through `uarelay.py` if Cloudflare blocks the request again). The old pod address in `models.runpod.yaml` no longer works.
+
+**Cost:** pod time was about 25 minutes. The balance went from $14.91 to $14.81 ($0.10 for this run, $0.19 in total today). No pods, network volumes or endpoints are left on the account.
