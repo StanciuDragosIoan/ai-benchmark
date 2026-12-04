@@ -1,0 +1,9 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "Write `summarize(lines: list[str]) -> dict`.\n\nEach valid line looks like `2024-05-01T12:00:00Z ERROR auth user=bob msg=\"bad password\"`: a timestamp, a LEVEL (one of DEBUG, INFO, WARN, ERROR), a source name, then free text (which may be empty or contain spaces and quotes). Fields are separated by whitespace. Lines that do not have at least three fields or whose level is not one of the four are malformed and ignored.\n\nReturn `{\"counts\": {...}, \"top_sources\": [...]}`:\n- `counts`: number of valid lines per level, only levels that occur.\n- `top_sources`: up to 3 `(source, n)` tuples, counting only WARN and ERROR lines, sorted by n descending then source name ascending.\nOnly the standard library.\n\nReply with ONE ```python code block containing the complete solution file, and nothing else is needed."
+  }
+ ],
+ "tools": null
+}

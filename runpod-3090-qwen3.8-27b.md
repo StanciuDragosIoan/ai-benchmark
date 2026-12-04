@@ -105,32 +105,61 @@ The 5 tasks were `is_palindrome`, `fizzbuzz`, `merge_intervals`, `word_freq` (to
 
 **Result:** with flash attention plus a quantized KV cache, a ~90k prompt fits entirely on a 24 GB 3090. Compared with run 1, prefill is 1.5–1.7× faster, time to first token drops from 205 s to 120–135 s, and generation stays at about 85 tok/s instead of falling to about 3 tok/s. Both settings still answered the retrieval question correctly. q4_0 was slightly faster on prefill and used 2 GB less VRAM, with no loss on this one retrieval check. It wasn't tested on harder long-context tasks.
 
-## llm-bench `code` suite: stopped partway (7 of 24 runs)
+## llm-bench `code` suite: complete (24 of 24 runs)
 
-Settings: temperature 0.2, max_tokens 32,768, num_ctx 40,960, thinking at the default (medium), Ollama defaults (no flash attention, f16 KV cache), hidden tests (`test.py`). Requests went from the Mac to the pod through a local relay, because Cloudflare in front of Runpod's proxy rejects Python's default user agent (HTTP 403, error 1010).
+Settings: temperature 0.2, max_tokens 32,768, num_ctx 40,960, thinking at the default (medium), Ollama 0.40.21 defaults (no flash attention, f16 KV cache), model `qwen3.8:27b` Q4_K_M (id `aaee06c39dcf`), hidden tests (`test.py`, run with plain Python, not pytest). 8 tasks × 3 attempts. Requests went from the Mac to the pod through a local relay (`scripts-runpod/uarelay.py`), because Cloudflare in front of Runpod's proxy rejects Python's default user agent (HTTP 403, error 1010).
 
 | Model | Passed | Median time per task | Median output tokens | Ran out of thinking room |
 |---|---|---|---|---|
-| qwen3.8:27b (RTX 3090) | **7 / 7** done (of 24 planned) | **19.3 s** | **2,053** | 0 |
+| qwen3.8:27b (RTX 3090) | **23 / 24** | **21.4 s** | **1,835** | **0** |
 
-| Task | Attempt | Passed | Wall s | Output tokens | tok/s |
-|---|---|---|---|---|---|
-| 01_roman | 1 | y | 27.6 | 2,983 | 112.9 |
-| 02_iso_duration | 1 | y | 29.7 | 3,108 | 107.4 |
-| 03_log_summary | 1 | y | 7.6 | 782 | 119.7 |
-| 04_ttl_cache | 1 | y | 22.3 | 2,202 | 103.6 |
-| 05_bugfix_intervals | 1 | y | 8.0 | 776 | 110.4 |
-| 06_dep_order | 1 | y | 19.3 | 2,053 | 109.5 |
-| 07_async_limited | 1 | y | 11.2 | 1,051 | 100.4 |
+Per task:
 
-I stopped the run on request before attempt 1 of `08_wrap_text` and before attempts 2–3 of every task. Finished runs are kept in `llm-bench/results-3090/`, and `llmbench run` skips them, so a rerun with the same command picks up where this one stopped:
+| Task | Passed | Median s | Median output tokens |
+|---|---|---|---|
+| 01_roman | 3/3 | 37.2 | 3,104 |
+| 02_iso_duration | 3/3 | 30.1 | 3,108 |
+| 03_log_summary | 3/3 | 10.8 | 809 |
+| 04_ttl_cache | 3/3 | 22.3 | 2,013 |
+| 05_bugfix_intervals | 3/3 | 12.9 | 1,010 |
+| 06_dep_order | 2/3 | 21.1 | 2,053 |
+| 07_async_limited | 3/3 | 17.7 | 1,261 |
+| 08_wrap_text | 3/3 | 21.8 | 1,891 |
 
-```sh
-cd llm-bench
-python3 -I ./llmbench run --models models.relay.yaml --model qwen3.8-27b-3090 --suite code --repeats 3 --results results-3090
-python3 -I ./llmbench report --results results-3090
-```
+Raw data per attempt:
 
-To resume, start a new pod and Ollama setup first, then point `base_url` in `models.relay.yaml` at it (directly, or through `uarelay.py` if Cloudflare blocks the request again). The old pod address in `models.runpod.yaml` no longer works.
+| Task | Attempt | Passed | Wall s | Output tokens | Prompt tokens | First token s | tok/s | Hit max tokens | Error |
+|---|---|---|---|---|---|---|---|---|---|
+| 01_roman | 1 | y | 27.6 | 2,983 | 182 | 1.2 | 112.9 | n |  |
+| 01_roman | 2 | y | 37.2 | 3,104 | 182 | 1.8 | 87.7 | n |  |
+| 01_roman | 3 | y | 51.2 | 4,446 | 182 | 1.4 | 89.3 | n |  |
+| 02_iso_duration | 1 | y | 29.7 | 3,108 | 250 | 0.8 | 107.4 | n |  |
+| 02_iso_duration | 2 | y | 39.8 | 3,456 | 250 | 2.0 | 91.4 | n |  |
+| 02_iso_duration | 3 | y | 30.1 | 2,434 | 250 | 2.3 | 87.5 | n |  |
+| 03_log_summary | 1 | y | 7.6 | 782 | 215 | 1.0 | 119.7 | n |  |
+| 03_log_summary | 2 | y | 10.8 | 809 | 215 | 1.9 | 91.3 | n |  |
+| 03_log_summary | 3 | y | 11.7 | 899 | 215 | 2.1 | 93.1 | n |  |
+| 04_ttl_cache | 1 | y | 22.3 | 2,202 | 201 | 1.0 | 103.6 | n |  |
+| 04_ttl_cache | 2 | y | 21.9 | 1,779 | 201 | 1.7 | 88.2 | n |  |
+| 04_ttl_cache | 3 | y | 25.1 | 2,013 | 201 | 1.5 | 85.3 | n |  |
+| 05_bugfix_intervals | 1 | y | 8.0 | 776 | 217 | 0.9 | 110.4 | n |  |
+| 05_bugfix_intervals | 2 | y | 12.9 | 1,010 | 217 | 2.1 | 93.6 | n |  |
+| 05_bugfix_intervals | 3 | y | 14.4 | 1,186 | 217 | 1.8 | 94.2 | n |  |
+| 06_dep_order | 1 | y | 19.3 | 2,053 | 147 | 0.5 | 109.5 | n |  |
+| 06_dep_order | 2 | **n** | 21.1 | 1,601 | 147 | 1.4 | 81.1 | n | ImportError: `from typing import dict, list` (invalid import) |
+| 06_dep_order | 3 | y | 26.2 | 2,067 | 147 | 1.6 | 83.9 | n |  |
+| 07_async_limited | 1 | y | 11.2 | 1,051 | 136 | 0.8 | 100.4 | n |  |
+| 07_async_limited | 2 | y | 17.9 | 1,261 | 136 | 2.0 | 79.4 | n |  |
+| 07_async_limited | 3 | y | 17.7 | 1,363 | 136 | 1.7 | 85.4 | n |  |
+| 08_wrap_text | 1 | y | 93.3 | 2,342 | 193 | 67.9 | 92.0 | n |  |
+| 08_wrap_text | 2 | y | 18.8 | 1,668 | 193 | 1.5 | 96.0 | n |  |
+| 08_wrap_text | 3 | y | 21.8 | 1,891 | 193 | 1.7 | 94.1 | n |  |
 
-**Cost:** pod time was about 25 minutes. The balance went from $14.91 to $14.81 ($0.10 for this run, $0.19 in total today). No pods, network volumes or endpoints are left on the account.
+**Notes**
+- **The one failure** (`06_dep_order`, attempt 2) is a real model mistake: the model wrote `from typing import dict, list`, which is invalid Python. The hidden test is correct, and the other two attempts at this task passed.
+- **Two machines:** attempt 1 of tasks 01–07 ran on this morning's pod (`52xvqy636e9dh5`). Everything else ran on pod `8v084rbm4v56rn` (driver 580.65.06 / CUDA 13.0). Generation speed was about 100–120 tok/s on the first machine and about 80–96 tok/s on the second, for the same card, model and settings. That makes attempts 2–3 about 20% slower per token than attempt 1, so the median time per task is slightly pessimistic for a 3090.
+- **`08_wrap_text` attempt 1 (93.3 s)** includes about 68 s before the first token, while the model reloaded on the new pod. Without the reload it would be about 25 s.
+- No attempt ran out of thinking room (`finish_reason=length`), returned empty, or timed out.
+- Full llm-bench report: `llm-bench/results-3090/report.md` and `report.html`.
+
+**Cost:** run 2 used about 25 minutes of pod time, and run 3 about 55 minutes (most of it a very slow model download on that machine, at 1.5–10 MB/s). The balance went from $15.00 to $14.63, so **$0.37 in total today**. No pods, network volumes or endpoints are left on the account.

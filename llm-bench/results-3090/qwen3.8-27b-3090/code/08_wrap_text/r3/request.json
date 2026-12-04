@@ -1,0 +1,9 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "Write `wrap_text(text: str, width: int) -> list[str]`. Split `text` on whitespace into words and pack them greedily into lines of at most `width` characters, words separated by a single space. A word longer than `width` is hard-split into `width`-sized chunks: all full chunks become their own lines and the final (possibly shorter) chunk starts a new line that following words may join. Empty or whitespace-only text returns `[]`. `width < 1` raises `ValueError`.\nExamples: `wrap_text(\"the quick brown fox\", 10)` -> `[\"the quick\", \"brown fox\"]`; `wrap_text(\"abcdefghij k\", 4)` -> `[\"abcd\", \"efgh\", \"ij k\"]`.\n\nReply with ONE ```python code block containing the complete solution file, and nothing else is needed."
+  }
+ ],
+ "tools": null
+}

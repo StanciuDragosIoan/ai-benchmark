@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/private/var/folders/b7/gf87fqc95m18f6rds_l77qg40000gp/T/llmbench-rqrq11m4/test.py", line 3, in <module>
+    from solution import resolve
+  File "/private/var/folders/b7/gf87fqc95m18f6rds_l77qg40000gp/T/llmbench-rqrq11m4/solution.py", line 2, in <module>
+    from typing import dict, list
+ImportError: cannot import name 'dict' from 'typing' (/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/typing.py). Did you mean: 'Dict'?

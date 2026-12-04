@@ -1,0 +1,49 @@
+{
+ "model": "qwen3.8-27b-3090",
+ "suite": "code",
+ "task": "06_dep_order",
+ "repeat": 2,
+ "kind": "code",
+ "started": "2026-12-04T20:10:12+02:00",
+ "llmbench": "0.1.0",
+ "model_info": {
+  "kind": "openai",
+  "model": "qwen3.8:27b",
+  "context": 40960,
+  "max_tokens": 32768,
+  "temperature": 0.2,
+  "reasoning_effort": null,
+  "extra_body": {
+   "options": {
+    "num_ctx": 40960
+   }
+  },
+  "price_in_per_mtok": null,
+  "price_out_per_mtok": null,
+  "opencode_model": null,
+  "claude_model": null,
+  "notes": {
+   "quant": "Q4_K_M",
+   "params_total_b": 27.3,
+   "hardware": "1x RTX 3090 24 GB (Runpod Community Cloud)",
+   "server": "Ollama, thinking default (medium), flash attention off, KV cache f16 (defaults, same as the first run)"
+  }
+ },
+ "passed": false,
+ "status": "failed",
+ "note": "tests fail | ImportError: cannot import name 'dict' from 'typing' (/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framewor",
+ "wall_s": 21.139,
+ "first_token_s": 1.408,
+ "steps": 1,
+ "tool_calls": 0,
+ "failed_calls": 0,
+ "tokens_in": 147,
+ "tokens_out": 1601,
+ "tok_s": 81.1,
+ "cost_usd": null,
+ "finish_reason": "stop",
+ "timeout": false,
+ "rescored": false,
+ "usage_estimated": false,
+ "reasoning_tokens": null
+}

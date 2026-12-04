@@ -1,0 +1,19 @@
+plan: 1 model(s) x 8 task(s) x 3 repeat(s) = 24 runs, max-parallel 1, results in results-3090
+qwen3.8-27b-3090 code/08_wrap_text r1: PASS [ok] 93.348s hidden tests pass
+qwen3.8-27b-3090 code/01_roman r2: PASS [ok] 37.237s hidden tests pass
+qwen3.8-27b-3090 code/02_iso_duration r2: PASS [ok] 39.806s hidden tests pass
+qwen3.8-27b-3090 code/03_log_summary r2: PASS [ok] 10.812s hidden tests pass
+qwen3.8-27b-3090 code/04_ttl_cache r2: PASS [ok] 21.855s hidden tests pass
+qwen3.8-27b-3090 code/05_bugfix_intervals r2: PASS [ok] 12.924s hidden tests pass
+qwen3.8-27b-3090 code/06_dep_order r2: FAIL [failed] 21.139s tests fail | ImportError: cannot import name 'dict' from 'typing' (/opt/homebrew/Cellar/py
+qwen3.8-27b-3090 code/07_async_limited r2: PASS [ok] 17.855s hidden tests pass
+qwen3.8-27b-3090 code/08_wrap_text r2: PASS [ok] 18.831s hidden tests pass
+qwen3.8-27b-3090 code/01_roman r3: PASS [ok] 51.203s hidden tests pass
+qwen3.8-27b-3090 code/02_iso_duration r3: PASS [ok] 30.095s hidden tests pass
+qwen3.8-27b-3090 code/03_log_summary r3: PASS [ok] 11.706s hidden tests pass
+qwen3.8-27b-3090 code/04_ttl_cache r3: PASS [ok] 25.09s hidden tests pass
+qwen3.8-27b-3090 code/05_bugfix_intervals r3: PASS [ok] 14.391s hidden tests pass
+qwen3.8-27b-3090 code/06_dep_order r3: PASS [ok] 26.235s hidden tests pass
+qwen3.8-27b-3090 code/07_async_limited r3: PASS [ok] 17.673s hidden tests pass
+qwen3.8-27b-3090 code/08_wrap_text r3: PASS [ok] 21.759s hidden tests pass
+finished 17 new runs, 16 passed. Next: llmbench report --results results-3090

@@ -1,0 +1,9 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "This function is supposed to merge overlapping intervals but it is buggy:\n\n```python\ndef merge_intervals(xs):\n    xs.sort()\n    out = [xs[0]]\n    for s, e in xs[1:]:\n        if s < out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n```\n\nFix it so that: input is a list of `[start, end]` lists or tuples with start <= end, in any order; touching intervals (end == next start) merge; the result is a list of `[start, end]` lists sorted by start; an empty input returns `[]`; and the caller's input is never modified (not the outer list, not the inner lists). Provide the complete corrected function `merge_intervals`.\n\nReply with ONE ```python code block containing the complete solution file, and nothing else is needed."
+  }
+ ],
+ "tools": null
+}

@@ -1,0 +1,49 @@
+{
+ "model": "qwen3.8-27b-3090",
+ "suite": "code",
+ "task": "08_wrap_text",
+ "repeat": 1,
+ "kind": "code",
+ "started": "2026-12-04T20:06:35+02:00",
+ "llmbench": "0.1.0",
+ "model_info": {
+  "kind": "openai",
+  "model": "qwen3.8:27b",
+  "context": 40960,
+  "max_tokens": 32768,
+  "temperature": 0.2,
+  "reasoning_effort": null,
+  "extra_body": {
+   "options": {
+    "num_ctx": 40960
+   }
+  },
+  "price_in_per_mtok": null,
+  "price_out_per_mtok": null,
+  "opencode_model": null,
+  "claude_model": null,
+  "notes": {
+   "quant": "Q4_K_M",
+   "params_total_b": 27.3,
+   "hardware": "1x RTX 3090 24 GB (Runpod Community Cloud)",
+   "server": "Ollama, thinking default (medium), flash attention off, KV cache f16 (defaults, same as the first run)"
+  }
+ },
+ "passed": true,
+ "status": "ok",
+ "note": "hidden tests pass",
+ "wall_s": 93.348,
+ "first_token_s": 67.882,
+ "steps": 1,
+ "tool_calls": 0,
+ "failed_calls": 0,
+ "tokens_in": 193,
+ "tokens_out": 2342,
+ "tok_s": 92.0,
+ "cost_usd": null,
+ "finish_reason": "stop",
+ "timeout": false,
+ "rescored": false,
+ "usage_estimated": false,
+ "reasoning_tokens": null
+}
