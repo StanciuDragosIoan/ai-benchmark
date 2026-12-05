@@ -1,0 +1,11 @@
+-rw-rw-rw- 1 root root 22095658498 Dec  4 20:25 /workspace/gguf/flint-UD-Q5_K_XL.gguf
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/root/llama.cpp/gguf-py/gguf/gguf_reader.py", line 196, in __init__
+    self._build_tensors(offs, tensors_fields)
+  File "/root/llama.cpp/gguf-py/gguf/gguf_reader.py", line 364, in _build_tensors
+    raise ValueError(f'Tensor {tensor_name} data exceeds file size {self.data.nbytes}')
+ValueError: Tensor blk.36.ffn_down_exps.weight data exceeds file size 22095658498
+layers=
+FAILED
+/workspace/start_flint.sh: line 8: [: 0: unary operator expected

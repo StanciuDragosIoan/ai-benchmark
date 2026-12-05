@@ -1,0 +1,27 @@
+{"model":"qwen3.8:27b","created_at":"2026-12-04T23:01:20.165530122Z","response":"","done":true,"done_reason":"unload"}
+{"model":"qwen3.8-27b-q5km","created_at":"2026-12-04T23:03:22.747702112Z","response":"","done":true,"done_reason":"load"}
+NAME                       ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL   
+qwen3.8-27b-q5km:latest    6ecf2badeb6c    20 GB    100% GPU     49152      llamacpp    Forever    
+  Model
+    architecture        qwen35             
+    parameters          27.3B              
+    context length      262144             
+    embedding length    5120               
+    quantization        Q5_K_M             
+    renderer            qwen3.8            
+    parser              qwen3.5            
+    template source     renderer_parser    
+
+  Capabilities
+    completion     
+    tools          
+    thinking       
+        levels     false, low, medium, xhigh    
+        default    medium                       
+
+  Parameters
+    top_k               20      
+    top_p               0.95    
+    min_p               0       
+    presence_penalty    0       
+19600 MiB

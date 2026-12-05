@@ -1,0 +1,36 @@
+=== qwen3.8:27b
+  hello: first token 31.0s, total 45.1s, 2.1 tok/s, out=35 think=22
+  Hello! How can I help you today?
+  fizzbuzz: first token 33.5s, total 35.1s, 93.4 tok/s, out=201 think=81
+  ```python
+  def fizzbuzz(n: int) -> list[str]:
+      result = []
+      for i in range(1, n + 1):
+          if i % 15 == 0:
+              result.append("FizzBuzz")
+          elif i % 3 == 0:
+              result.append("Fizz")
+          elif i % 5 == 0:
+              result.append("Buzz")
+          else:
+              result.append(str(i))
+      return result
+  ```
+=== qwen3.8:27b
+  hello: first token 1.1s, total 1.5s, 107.9 tok/s, out=46 think=25
+  Hello! How are you doing? Is there something I can help you with today?
+  fizzbuzz: first token 0.6s, total 2.4s, 86.8 tok/s, out=200 think=80
+  ```python
+  def fizzbuzz(n: int) -> list[str]:
+      result = []
+      for i in range(1, n + 1):
+          if i % 15 == 0:
+              result.append("FizzBuzz")
+          elif i % 3 == 0:
+              result.append("Fizz")
+          elif i % 5 == 0:
+              result.append("Buzz")
+          else:
+              result.append(str(i))
+      return result
+  ```

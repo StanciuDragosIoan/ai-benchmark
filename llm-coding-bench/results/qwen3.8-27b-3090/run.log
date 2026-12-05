@@ -1,0 +1,31 @@
+[21:14:49] qwen3.8-27b-3090: 30 attempts to run (0 already done)
+[21:15:46] 1/30 01_iso_duration a1: FAIL (9/38 tests failed) 56.81s out=5882 think=4153
+[21:16:55] 2/30 02_log_parse a1: PASS 67.21s out=7516 think=5153
+[21:17:36] 3/30 03_lru_ttl_cache a1: PASS 40.29s out=4183 think=3142
+[21:17:58] 4/30 04_bugfix_intervals a1: FAIL (1/13 tests failed) 21.73s out=2331 think=1759
+[21:18:18] 5/30 05_refactor_invoice a1: PASS 19.61s out=2026 think=1513
+[21:18:48] 6/30 06_cli_count a1: PASS 29.43s out=3160 think=2178
+[21:19:15] 7/30 07_async_limited a1: PASS 26.22s out=2605 think=2170
+[21:20:16] 8/30 08_dep_resolver a1: PASS 60.52s out=6396 think=5154
+[21:21:11] 9/30 09_interval_queries a1: PASS 53.34s out=5233 think=4426
+[21:21:34] 10/30 10_grid_breaks a1: PASS 22.07s out=2222 think=1264
+[21:22:51] 11/30 01_iso_duration a2: FAIL (9/38 tests failed) 77.02s out=8049 think=6340
+[21:23:38] 12/30 02_log_parse a2: PASS 46.14s out=5107 think=3628
+[21:24:10] 13/30 03_lru_ttl_cache a2: PASS 31.92s out=3300 think=2307
+[21:24:33] 14/30 04_bugfix_intervals a2: FAIL (1/13 tests failed) 22.67s out=2135 think=1637
+[21:24:57] 15/30 05_refactor_invoice a2: PASS 23.02s out=2439 think=1898
+[21:25:25] 16/30 06_cli_count a2: PASS 27.53s out=2957 think=2061
+[21:26:13] 17/30 07_async_limited a2: PASS 46.56s out=4733 think=3995
+[21:26:58] 18/30 08_dep_resolver a2: PASS 45.1s out=4746 think=3823
+[21:27:53] 19/30 09_interval_queries a2: PASS 53.98s out=5022 think=4313
+[21:28:17] 20/30 10_grid_breaks a2: FAIL (2/7 tests failed) 22.43s out=2007 think=1359
+[21:29:00] 21/30 01_iso_duration a3: FAIL (14/38 tests failed) 42.89s out=4195 think=3124
+[21:29:42] 22/30 02_log_parse a3: PASS 41.49s out=4473 think=2709
+[21:30:16] 23/30 03_lru_ttl_cache a3: PASS 33.85s out=3601 think=2530
+[21:30:39] 24/30 04_bugfix_intervals a3: FAIL (1/13 tests failed) 22.01s out=2320 think=1726
+[21:30:58] 25/30 05_refactor_invoice a3: PASS 18.58s out=2023 think=1497
+[21:31:30] 26/30 06_cli_count a3: PASS 31.19s out=3196 think=2265
+[21:32:09] 27/30 07_async_limited a3: PASS 38.55s out=3875 think=3293
+[21:33:20] 28/30 08_dep_resolver a3: PASS 70.3s out=7438 think=6088
+[21:34:27] 29/30 09_interval_queries a3: PASS 65.59s out=7001 think=5965
+[21:34:49] 30/30 10_grid_breaks a3: FAIL (2/7 tests failed) 21.81s out=2077 think=1470

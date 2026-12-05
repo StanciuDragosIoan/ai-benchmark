@@ -1,0 +1,35 @@
+{
+  "label": "qwen3.8-27b-q4km-xhigh-3090",
+  "created": "2026-12-04T22:20:23.159982+02:00",
+  "sessions": [
+    {
+      "started": "2026-12-04T22:20:23.160537+02:00",
+      "ended": "2026-12-05T01:00:50.143924+02:00",
+      "stopped_reason": "completed"
+    },
+    {
+      "started": "2026-12-05T01:01:18.870232+02:00",
+      "ended": "2026-12-05T01:01:18.871816+02:00",
+      "stopped_reason": "completed"
+    },
+    {
+      "started": "2026-12-05T01:01:19.410987+02:00",
+      "ended": "2026-12-05T01:01:19.412142+02:00",
+      "stopped_reason": "completed"
+    }
+  ],
+  "config": {
+    "backend": "openai",
+    "base_url": "http://127.0.0.1:18434/v1",
+    "model": "qwen3.8:27b",
+    "temperature": 0.2,
+    "max_tokens": 32000,
+    "timeout_s": 600,
+    "reasoning_effort": "xhigh"
+  },
+  "attempts_per_task": 3,
+  "test_timeout_s": 30,
+  "sandbox": "docker llm-bench-sandbox:py312: --network none, read-only root, no home mount, 1 GiB RAM, 2 CPUs, 256 pids, non-root uid, all caps dropped; plus socket guard",
+  "prompt_suffix": "Reply with one Python code block containing the complete file, nothing else.",
+  "host": "RO-L9L19DFXGD"
+}

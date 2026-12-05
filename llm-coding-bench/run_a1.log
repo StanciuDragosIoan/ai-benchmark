@@ -1,0 +1,33 @@
+[22:20:23] qwen3.8-27b-q4km-xhigh-3090: 30 attempts to run (0 already done)
+[22:25:46] 1/30 01_iso_duration a1: FAIL (empty content (budget used up while thinking)) 322.84s out=29460 think=29460
+[22:32:13] 2/30 02_log_parse a1: FAIL (empty content (budget used up while thinking)) 386.98s out=32000 think=30091
+[22:38:59] 3/30 03_lru_ttl_cache a1: FAIL (empty content (budget used up while thinking)) 406.45s out=32000 think=30685
+[22:41:26] 4/30 04_bugfix_intervals a1: PASS 146.08s out=12821 think=11504
+[22:46:16] 5/30 05_refactor_invoice a1: PASS 289.4s out=25633 think=23839
+[22:52:12] 6/30 06_cli_count a1: PASS 355.0s out=29152 think=25949
+[22:59:09] 7/30 07_async_limited a1: FAIL (empty content (budget used up while thinking)) 416.85s out=32000 think=29975
+[23:04:19] 8/30 08_dep_resolver a1: FAIL (empty content (budget used up while thinking)) 310.72s out=32000 think=30733
+[23:08:06] 9/30 09_interval_queries a1: FAIL (2/7 tests failed) 224.33s out=18068 think=16315
+[23:14:06] 10/30 10_grid_breaks a1: PASS 359.82s out=27743 think=25086
+[23:14:20] 11/30 01_iso_duration a2: FAIL (empty content (budget used up while thinking)) 13.43s out=1059 think=1059
+[23:20:40] 12/30 02_log_parse a2: FAIL (empty content (budget used up while thinking)) 379.87s out=32000 think=30500
+[23:27:18] 13/30 03_lru_ttl_cache a2: FAIL (empty content (budget used up while thinking)) 398.23s out=32000 think=29714
+[23:33:25] 14/30 04_bugfix_intervals a2: FAIL (empty content (budget used up while thinking)) 366.88s out=32000 think=30142
+[23:39:29] 15/30 05_refactor_invoice a2: FAIL (empty content (budget used up while thinking)) 364.7s out=32000 think=30088
+[23:44:55] 16/30 06_cli_count a2: PASS 324.41s out=31817 think=29298
+[23:50:47] 17/30 07_async_limited a2: FAIL (empty content (budget used up while thinking)) 351.79s out=32000 think=30455
+[23:56:29] 18/30 08_dep_resolver a2: FAIL (empty content (budget used up while thinking)) 341.83s out=32000 think=30295
+[00:03:18] 19/30 09_interval_queries a2: PASS 408.03s out=31246 think=29234
+[00:10:23] 20/30 10_grid_breaks a2: FAIL (no code block in reply) 424.79s out=32000 think=30130
+[00:16:07] 21/30 01_iso_duration a3: FAIL (empty content (budget used up while thinking)) 343.55s out=32000 think=30196
+[00:22:24] 22/30 02_log_parse a3: FAIL (empty content (budget used up while thinking)) 377.64s out=32000 think=29883
+[00:29:02] 23/30 03_lru_ttl_cache a3: FAIL (empty content (budget used up while thinking)) 397.5s out=32000 think=30319
+[00:32:44] 24/30 04_bugfix_intervals a3: PASS 221.67s out=21013 think=19322
+[00:36:35] 25/30 05_refactor_invoice a3: PASS 230.19s out=19087 think=17638
+[00:41:30] 26/30 06_cli_count a3: FAIL (empty content (budget used up while thinking)) 295.28s out=32000 think=30550
+[00:48:14] 27/30 07_async_limited a3: FAIL (empty content (budget used up while thinking)) 404.0s out=32000 think=30451
+[00:54:13] 28/30 08_dep_resolver a3: FAIL (empty content (budget used up while thinking)) 358.52s out=32000 think=30594
+[00:57:06] 29/30 09_interval_queries a3: PASS 172.01s out=13577 think=12064
+[01:00:50] 30/30 10_grid_breaks a3: PASS 222.44s out=18072 think=15848
+[01:01:18] qwen3.8-27b-q4km-xhigh-3090: 0 attempts to run (30 already done)
+[01:01:19] qwen3.8-27b-q4km-xhigh-3090: 0 attempts to run (30 already done)
